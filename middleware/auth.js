@@ -6,6 +6,7 @@ function auth(req, res, next) {
 
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET); // Verificar y decodificar el token
+        console.log(decoded);
         req.user = decoded; // guardamos los datos del usuario en la request para que estén disponibles en los siguientes middlewares o rutas
         next(); //continuar a la ruta
        } catch (err) {
